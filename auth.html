@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Access | MathOrbit</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <header class="auth-header">
+        <a href="index.html" class="logo">MathOrbit<span>.</span></a>
+        <a href="index.html" class="back-link">← Back to Home</a>
+    </header>
+
+    <main class="auth-container">
+        <section class="auth-card">
+
+            <div class="brand-mark">M</div>
+
+            <h1 id="form-title">Join MathOrbit</h1>
+            <p class="subtitle" id="form-subtitle">
+                Your mathematics journey starts here.
+            </p>
+
+            <div class="tab-switch">
+                <button type="button" id="signup-tab" class="tab active">
+                    Register
+                </button>
+                <button type="button" id="login-tab" class="tab">
+                    Login
+                </button>
+            </div>
+
+            <div id="message" class="message" role="status"></div>
+
+            <form id="auth-form">
+
+                <div id="username-group" class="form-group">
+                    <label for="username">Username</label>
+                    <input
+                        type="text"
+                        id="username"
+                        placeholder="Choose a public username"
+                        minlength="3"
+                        maxlength="24"
+                        autocomplete="username"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        minlength="8"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <div id="confirm-group" class="form-group">
+                    <label for="confirm-password">Confirm password</label>
+                    <input
+                        type="password"
+                        id="confirm-password"
+                        placeholder="Enter your password again"
+                        minlength="8"
+                        autocomplete="new-password"
+                    >
+                </div>
+
+                <button type="submit" id="submit-button" class="submit-btn">
+                    Create Account
+                </button>
+
+            </form>
+
+            <button type="button" id="forgot-password" class="forgot-btn">
+                Forgot password?
+            </button>
+
+            <p class="terms">
+                By registering, you agree to follow MathOrbit's
+                community rules and safety guidelines.
+            </p>
+
+        </section>
+    </main>
+
+    <script type="module" src="auth.js"></script>
+
+</body>
+</html>
