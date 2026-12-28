@@ -1,14 +1,16 @@
-
 import { supabase } from "./supabase.js";
 
 const accountArea = document.getElementById("account-area");
 
+let renderRequest = 0;
+
 async function updateAccount(session) {
+    const currentRequest = ++renderRequest;
+
     if (!accountArea) return;
 
     accountArea.replaceChildren();
 
-    // Visitor is not logged in
     if (!session) {
         const loginLink = document.createElement("a");
         loginLink.href = "./auth.html";
@@ -19,16 +21,15 @@ async function updateAccount(session) {
         return;
     }
 
-    // Retrieve the student's public username
     const { data: profile, error } = await supabase
         .from("profiles")
         .select("username")
         .eq("id", session.user.id)
         .maybeSingle();
 
-    const username = profile?.username || "Student";
+    // Ignore outdated requests.
+    if (currentRequest !== renderRequest) return;
 
-    // Create profile link
     const profileLink = document.createElement("a");
     profileLink.href = "./profile.html";
     profileLink.className = "profile-link";
@@ -39,20 +40,18 @@ async function updateAccount(session) {
     icon.textContent = "👤";
 
     const name = document.createElement("span");
-    name.textContent = username;
+    name.textContent = profile?.username || "Student";
 
     profileLink.append(icon, name);
-    accountArea.appendChild(profileLink);
+    accountArea.replaceChildren(profileLink);
 
     if (error) {
         console.error("Profile loading error:", error.message);
     }
 }
 
-// Listen for login, logout and existing sessions.
 supabase.auth.onAuthStateChange((event, session) => {
     updateAccount(session);
 });
 
 console.log("MathOrbit authentication navigation initialized.");
-
