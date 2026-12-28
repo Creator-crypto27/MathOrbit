@@ -393,3 +393,44 @@ footer p {
     }
 
 }
+
+/* Account Navigation */
+
+#account-area {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.account-login,
+.profile-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    text-decoration: none;
+    color: inherit;
+    font-weight: 600;
+}
+
+.profile-link {
+    padding: 8px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 30px;
+    transition: 0.3s ease;
+}
+
+.profile-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-icon {
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(100, 150, 255, 0.2);
+    font-size: 17px;
+}
