@@ -1,3 +1,4 @@
+
 import { supabase } from "./supabase.js";
 
 const accountArea = document.getElementById("account-area");
@@ -9,12 +10,7 @@ async function updateAccount(session) {
 
     if (!accountArea) return;
 
-    const dashboardLink = document.createElement("a");
-dashboardLink.href = "./dashboard.html";
-dashboardLink.className = "dashboard-nav-link";
-dashboardLink.textContent = "Dashboard";
-
-accountArea.replaceChildren(profileLink, dashboardLink);
+    accountArea.replaceChildren();
 
     if (!session) {
         const loginLink = document.createElement("a");
@@ -32,7 +28,6 @@ accountArea.replaceChildren(profileLink, dashboardLink);
         .eq("id", session.user.id)
         .maybeSingle();
 
-    // Ignore outdated requests.
     if (currentRequest !== renderRequest) return;
 
     const profileLink = document.createElement("a");
@@ -48,7 +43,13 @@ accountArea.replaceChildren(profileLink, dashboardLink);
     name.textContent = profile?.username || "Student";
 
     profileLink.append(icon, name);
-    accountArea.replaceChildren(profileLink);
+
+    const dashboardLink = document.createElement("a");
+    dashboardLink.href = "./dashboard.html";
+    dashboardLink.className = "dashboard-nav-link";
+    dashboardLink.textContent = "Dashboard";
+
+    accountArea.replaceChildren(profileLink, dashboardLink);
 
     if (error) {
         console.error("Profile loading error:", error.message);
