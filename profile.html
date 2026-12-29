@@ -29,6 +29,43 @@
                 <p id="profile-fullname"></p>
                 <p>MathOrbit Student</p>
 
+<hr>
+
+<section class="username-settings">
+
+    <h2>Username Settings</h2>
+
+    <p>Change your public MathOrbit username.</p>
+
+    <form id="username-form">
+
+        <div class="form-group">
+            <label for="new-username">New Username</label>
+
+            <input
+                type="text"
+                id="new-username"
+                minlength="3"
+                maxlength="24"
+                pattern="[A-Za-z0-9_]+"
+                placeholder="Enter new username"
+                autocomplete="off"
+                required
+            >
+        </div>
+
+        <p id="username-status" class="message"
+           role="status"></p>
+
+        <button type="submit" id="username-button"
+                class="submit-btn">
+            Update Username
+        </button>
+
+    </form>
+
+</section>
+
                 <button id="logout-button" class="submit-btn">
                     Log Out
                 </button>
