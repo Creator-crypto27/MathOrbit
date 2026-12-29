@@ -9,7 +9,12 @@ async function updateAccount(session) {
 
     if (!accountArea) return;
 
-    accountArea.replaceChildren();
+    const dashboardLink = document.createElement("a");
+dashboardLink.href = "./dashboard.html";
+dashboardLink.className = "dashboard-nav-link";
+dashboardLink.textContent = "Dashboard";
+
+accountArea.replaceChildren(profileLink, dashboardLink);
 
     if (!session) {
         const loginLink = document.createElement("a");
