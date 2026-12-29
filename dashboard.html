@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard | MathOrbit</title>
+    <link rel="stylesheet" href="auth.css">
+</head>
+<body>
+
+    <header class="auth-header">
+        <a href="index.html" class="logo">
+            MathOrbit<span>.</span>
+        </a>
+        <a href="index.html" class="back-link">
+            Back to Home
+        </a>
+    </header>
+
+    <main class="auth-container">
+
+        <section class="auth-card">
+
+            <div class="brand-mark">M</div>
+
+            <h1>Student Dashboard</h1>
+
+            <p class="subtitle">
+                Welcome to your MathOrbit learning space.
+            </p>
+
+            <div id="dashboard-loading">
+                Loading your dashboard...
+            </div>
+
+            <div id="dashboard-content" hidden>
+
+                <h2 id="student-name">Student</h2>
+                <p id="student-username"></p>
+
+                <hr>
+
+                <div class="dashboard-links">
+
+                    <a href="#" class="dashboard-item">
+                        My Communities
+                    </a>
+
+                    <a href="#" class="dashboard-item">
+                        My Uploaded Questions
+                    </a>
+
+                    <a href="#" class="dashboard-item">
+                        Saved Questions
+                    </a>
+
+                    <a href="#" class="dashboard-item">
+                        My Progress
+                    </a>
+
+                    <a href="profile.html" class="dashboard-item">
+                        Account Profile
+                    </a>
+
+                </div>
+
+                <button id="logout-button" class="submit-btn">
+                    Log Out
+                </button>
+
+            </div>
+
+            <div id="dashboard-message"
+                 class="message"
+                 role="status">
+            </div>
+
+        </section>
+
+    </main>
+
+    <script type="module" src="dashboard.js"></script>
+
+</body>
+</html>
